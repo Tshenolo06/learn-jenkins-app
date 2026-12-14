@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         NETLIFY_SITE_ID = '50abd799-ba5d-4bec-a4c9-4ce67132578a'
-        NETLIFY_AUTH_TOKEN = credentials('token-netlify')
+        NETLIFY_AUTH_TOKEN = credentials('netlify-token')
     }
   
     stages {  
@@ -92,7 +92,7 @@ pipeline {
                     npm install netlify-cli@20.1.1
                      node_modules/.bin/netlify --version
                      echo "Deploying to production. Site ID: $NETLIFY_SITE_ID"
-                    
+                    node_modules/.bin/netlify status
                 '''
             } 
         }
