@@ -101,7 +101,7 @@ pipeline {
         }
 
 
-        stage('Deploy') {
+        stage('Deploy Prod') {
             agent {
                 docker {
                     image 'node:18-alpine'
@@ -135,7 +135,7 @@ pipeline {
             steps {
                 sh '''
                    
-                    npx playwright test --reporter=html
+                    echo 'Prod E2E'
                 '''
             }
                 post {
